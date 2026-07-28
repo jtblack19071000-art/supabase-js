@@ -57,6 +57,7 @@ export type AuthChangeEvent =
   | 'SIGNED_IN'
   | 'SIGNED_OUT'
   | 'TOKEN_REFRESHED'
+  | 'TOKEN_REFRESH_FAILED'
   | 'USER_UPDATED'
   | AuthChangeEventMFA
 
@@ -160,6 +161,21 @@ export type GoTrueClientOptions = {
    * along with the `lock` option.
    */
   lockAcquireTimeout?: number
+
+  /**
+   * Maximum number of consecutive auto-refresh tick failures before the
+   * client stops attempting to refresh the token and emits a
+   * `TOKEN_REFRESH_FAILED` event via `onAuthStateChange`.
+   *
+   * This is useful when the auth server is permanently unreachable and you
+   * want to surface the failure to the user instead of retrying indefinitely.
+   *
+   * Set to `0` to disable the limit (retry forever, which is the default
+   * behavior).
+   *
+   * @default 0 (no limit — retry indefinitely)
+   */
+  maxAutoRefreshFailures?: number
 
   /**
    * If true, skips automatic initialization in constructor. Useful for SSR
