@@ -227,6 +227,16 @@ export type SupabaseClientOptions<SchemaName> = {
      * @default false
      */
     skipAutoInitialize?: SupabaseAuthClientOptions['skipAutoInitialize']
+    /**
+     * Maximum number of consecutive auto-refresh tick failures before the
+     * client stops attempting to refresh the token and emits a
+     * `TOKEN_REFRESH_FAILED` event via `onAuthStateChange`.
+     *
+     * Set to `0` to disable the limit (retry forever, which is the default).
+     *
+     * @default 0
+     */
+    maxAutoRefreshFailures?: SupabaseAuthClientOptions['maxAutoRefreshFailures']
   }
   /**
    * Options passed to the realtime-js instance
